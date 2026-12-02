@@ -1,7 +1,7 @@
 # Shortdrama Project Agent / 分镜项目 Agent
 
 Python MCP server and agent skill for source-based Chinese short-drama and
-storyboard workflows. Runtime version: **0.5.68**. License: **MIT**.
+storyboard workflows. Runtime **0.5.70** · **MIT**.
 
 本项目把原文导入、分集方案、分镜生产、版本留档、问题追踪、独立审查和 Excel
 交付连接到同一项目。模型负责阅读与创作，服务端负责有界规则校验、状态、权限、
@@ -9,6 +9,7 @@ storyboard workflows. Runtime version: **0.5.68**. License: **MIT**.
 
 ## 功能
 
+- 设计人物出场、机位、运镜和分镜衔接。按本场观众跟着谁、何时知情来选择镜头，也可直接保留同框表演。
 - 绑定原文和对白来源，保存方案、首稿、失败和修订记录。
 - 输出正式分镜母版、GPT 静态起始帧和逐镜阅读页，保留内部 canonical 数据。
 - 跟踪逐镜及相邻镜问题，区分机器检查、独立语义审查与用户签核。
@@ -57,6 +58,8 @@ bash scripts/setup_local.sh
 生产按技能说明执行原文读取、方案、预检、提交、独立审查和授权修正。
 自检或连通性检查不会自动生成整部作品，也不会替用户签核。
 完整工作流说明在 [SKILL.md](skills/shortdrama-storyboard/SKILL.md)。
+
+只需拆戏、选机位或检查剪口时，可单独使用 `storyboard-camera-direction`。可以这样提要求：“门外的人已经到场。给我两版分镜，一版让观众先认出他，一版让观众跟屋里的人同时认出他。”本版收录了 ChatGPT 插件 **1.0.1** 使用的同一套导演技能，源码插件和 MCP 服务的版本号均为 **0.5.70**。[导演技能入口](skills/storyboard-camera-direction/SKILL.md) · [版本下载](https://github.com/a405839824-coder/shortdrama-project-agent/releases/tag/v0.5.70)
 
 ## 数据与部署
 

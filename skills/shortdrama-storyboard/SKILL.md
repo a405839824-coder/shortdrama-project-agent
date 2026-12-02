@@ -1,9 +1,19 @@
 ---
 name: shortdrama-storyboard
-description: "Operate a full-lifecycle Chinese short-drama project Agent with the R10 stable runtime, R10-PG1 gates, the v0.5 compact canonical, and the R10-SPC-1 strict single-shot prompt/export contract: analyze novels and stories, design hooks and adaptation plans, plan episodes and character arcs, create or rewrite scripts, execute additions/modifications/deletions/replacements/merges/splits/moves, propagate changes into one executable formal storyboard master, deterministically project GPT keyframe prompts only when exported, manage character/scene/prop anchors, BGM and voice design, file conversion, production versions, audits, repairs, cross-window issue learning, guarded rule improvement, sign-off, and explicit capability-gap proposals. Use for 分镜、短剧分镜、分镜项目Agent、全流程Agent、剧情策划、改写剧本方案、剧本新增修改删除替换、生成或重建分镜、Seedance单镜时间描写、关键帧、人物场景锚点、BGM配音、文件交付、审计修复、问题统计、规则升级或能力补全。"
+description: "Operate a full-lifecycle Chinese short-drama project Agent with the R10 stable runtime, R10-PG1 gates, the v0.5 compact canonical, and the R10-SPC-1 strict single-shot prompt/export contract: analyze novels and stories, design hooks and adaptation plans, plan episodes and character arcs, create or rewrite scripts, execute additions/modifications/deletions/replacements/merges/splits/moves, propagate changes into one executable formal storyboard master, deterministically project GPT keyframe prompts only when exported, manage character/scene/prop anchors, BGM and voice design, file conversion, production versions, audits, repairs, cross-window issue learning, guarded rule improvement, sign-off, and explicit capability-gap proposals. Use for 分镜、短剧分镜、机位选择与运镜、人物出场、分镜衔接与剪口复核、角色亮相与揭面、分镜项目Agent、全流程Agent、剧情策划、改写剧本方案、剧本新增修改删除替换、生成或重建分镜、Seedance单镜时间描写、关键帧、人物场景锚点、BGM配音、文件交付、审计修复、问题统计、规则升级或能力补全。"
 ---
 
 # Short-drama storyboard R10
+
+## 分镜导演
+
+先找出这一拍改变了什么、观众跟着谁看、在首帧已经知道什么，再定景别、机位、运镜与停留时长。可留在现有镜头完成表演。用户明确要求复现某个镜头时，对齐其点名的特征。
+
+- 设计或审看一个镜头时，参照[机位选择与运镜](references/camera_position_and_movement.md)，落实主体怎么动、摄影机在哪里、画框如何变化，以及停在哪里。
+- 处理人物亮相、迟揭身份或以遮挡离场时，参照[人物出场与运镜](references/character_entrance_camera.md)，决定先让观众看清动作、身份还是旁人的反应。
+- 设计连续镜头或复核剪口时，参照[分镜衔接](references/shot_to_shot_continuity.md)，把上一镜的落幅与下一镜的实际首帧连起来读。
+
+若已有 `storyboard-camera-direction` 的设计稿，接着其中的镜号、首尾状态和剪点工作。进入项目生产时，核对当前原文、资产、风格、组图和时长，并按本项目的重放与审核合同落实。单独的设计或审看请求可直接使用上述随插件提供的指南。
 
 For new production, read `references/seedance25_prompt_libraries.md` and explicitly
 select exactly one library in `source_lock.prompt_library`: `animation` (2d or 3d)
@@ -478,6 +488,8 @@ Always enforce these resolved rules:
 Keep evidence concrete: include shot ID, field, source sentence, computed duration, or file/version status with every warning or failure.
 
 ## Current shot design and output
+
+For a change of time or place, consult `references/scene_narrative_contract.md` and the live `production_prevention_contract.scene_narrative_policy` during shot planning and state-continuity review.
 
 Read `references/shot_design_contract.md` and the live `production_prevention_contract.shot_design_policy` before planning. Freeze each shot's design, real scene anchors, grounded performance and duration exception before rendering. Ordinary shots are at most four seconds; longer shots require the registered per-shot exception. A long line alone is not an exception. Preserve exact dialogue across camera changes. Close-class framing (medium_close/face) is an approximately 60% episode style target, never a forced quota.
 The master keeps A–J in place and adds K (`光影`) with all four labelled lighting values. E omits those lighting paragraphs and the literal `可见主体：` label but preserves names; F retains static lighting and identity. Copy E plus K for video execution. Never paste internal design reasoning into E/F. Old ten-column workbooks remain read-only compatibility inputs, not a current export choice.

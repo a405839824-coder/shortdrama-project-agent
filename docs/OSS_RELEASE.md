@@ -1,6 +1,20 @@
 # Full open-source edition
 
-Prepared: 2026-10-28 (Asia/Shanghai).
+## 0.5.70 with storyboard camera direction · 2026-12-03
+
+The public source plugin and MCP runtime use version **0.5.70**, from
+[`77c28b0`](https://github.com/a405839824-coder/shortdrama-project-agent/commit/77c28b0cb36f79c90aee88c69b7299494501b3d8).
+This brings project-specific master lighting and the Seedance 2.5 animation
+and photorealistic prompt libraries to the public branch.
+
+The full storyboard skill now guides character entrances, camera placement and
+movement, and continuity across cuts. The [standalone director skill](../skills/storyboard-camera-direction/SKILL.md)
+contains the instructions and references used in version **1.0.1** of the
+ChatGPT client plugin. It can be used independently of a project connection.
+The [GitHub release](https://github.com/a405839824-coder/shortdrama-project-agent/releases/tag/v0.5.70)
+provides the source distribution, the standalone skill ZIP and their checksums.
+
+## 0.5.68 public edition · 2026-10-28
 
 This edition contains the full Shortdrama Project Agent implementation, including
 the storyboard rule engine, skill instructions, source tracking, revision history,
@@ -26,7 +40,7 @@ dependencies retain their own licenses. Novels, scripts, images and other
 material imported by a user are not licensed by this repository. The included
 spreadsheet fixture is synthetic test material.
 
-## Validation scope
+### Validation scope for 0.5.68
 
 On Windows, a fresh installation completed successfully. All 572 bundled runtime
 checks passed; 16 installation/packaging tests completed with 14 passes and two

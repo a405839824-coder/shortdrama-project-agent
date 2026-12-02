@@ -1,0 +1,4 @@
+interface:
+  display_name: "分镜导演"
+  short_description: "为短剧和漫剧设计人物出场、机位运动与剪口，按首图写逐镜视频提示词。"
+  default_prompt: "用 $storyboard-camera-direction 把这段戏写成可拍的分镜，按人物关系决定观众跟着谁，保留原文关键动作和台词。"
