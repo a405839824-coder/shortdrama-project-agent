@@ -1,9 +1,19 @@
 ---
 name: shortdrama-storyboard
-description: Produce, revise, audit and deliver short-drama storyboards through the authenticated remote plugin using its one server-owned template on ChatGPT and Codex.
+description: Design character entrances and camera direction (人物出场、亮相、揭面、机位选择、运镜与分镜衔接), and produce, revise, audit and deliver short-drama storyboards through the authenticated remote plugin using its server-owned template on ChatGPT and Codex.
 ---
 
 # Connected short-drama production
+
+## 分镜导演
+
+先找出这一拍改变了什么、观众跟着谁看、在首帧已经知道什么，再定景别、机位、运镜与停留时长。可留在现有镜头完成表演。用户明确要求复现某个镜头时，对齐其点名的特征。
+
+- 设计或审看一个镜头时，参照[机位选择与运镜](references/camera_position_and_movement.md)，落实主体怎么动、摄影机在哪里、画框如何变化，以及停在哪里。
+- 处理人物亮相、迟揭身份或以遮挡离场时，参照[人物出场与运镜](references/character_entrance_camera.md)，决定先让观众看清动作、身份还是旁人的反应。
+- 设计连续镜头或复核剪口时，参照[分镜衔接](references/shot_to_shot_continuity.md)，把上一镜的落幅与下一镜的实际首帧连起来读。
+
+若已有 `storyboard-camera-direction` 的设计稿，接着其中的镜号、首尾状态和剪点工作。进入项目生产时，核对当前原文、资产、风格、组图和时长，并按本项目的重放与审核合同落实。单独的设计或审看请求可直接使用上述随插件提供的指南。
 
 This installed package is a remote client, not a local production runtime.
 Use the required app connection in `.app.json`. Never install or invoke a local
@@ -61,6 +71,8 @@ automation controllers must verify the online receipt; this package does not
 claim to sandbox the entire host or to prove real employee login acceptance.
 
 ## Current shot design and output
+
+For a change of time or place, consult `references/scene_narrative_contract.md` and the live `production_prevention_contract.scene_narrative_policy` during shot planning and state-continuity review.
 
 Read `references/shot_design_contract.md` and the live `production_prevention_contract.shot_design_policy` before planning. Freeze each shot's design, real scene anchors, grounded performance and duration exception before rendering. Ordinary shots are at most four seconds; longer shots require the registered per-shot exception. A long line alone is not an exception. Preserve exact dialogue across camera changes. Close-class framing (medium_close/face) is an approximately 60% episode style target, never a forced quota.
 The master keeps A–J in place and adds K (`光影`) with all four labelled lighting values. E omits those lighting paragraphs and the literal `可见主体：` label but preserves names; F retains static lighting and identity. Copy E plus K for video execution. Never paste internal design reasoning into E/F. Old ten-column workbooks remain read-only compatibility inputs, not a current export choice.

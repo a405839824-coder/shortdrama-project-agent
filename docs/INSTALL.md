@@ -80,6 +80,14 @@ macOS/Linux 使用 `.venv/bin/python scripts/install_repo_marketplace.py --repo-
 运行 `configure_local_mcp.py`，并刷新或重新安装本地插件。
 本候选已按实际测试记录验证运行协议；桌面插件目录中的点击安装仍需客户端验收。
 
+### 单独使用分镜导演
+
+在支持技能上传的 ChatGPT 工作区，从侧栏进入「插件 → 技能 → 添加技能 → 从电脑上传」，选择发布页里的 `storyboard-camera-direction.zip`。安装后，在新对话输入 `@` 并选择「分镜导演」。在 Codex 中，可将源码里的 `skills/storyboard-camera-direction` 整个目录复制到个人技能目录，输入 `$storyboard-camera-direction` 调用。[下载技能](https://github.com/a405839824-coder/shortdrama-project-agent/releases/download/v0.5.70/storyboard-camera-direction.zip)
+
+### 将导演技能加入已有的 ChatGPT 云端插件
+
+从自己的插件详情下载当前插件 ZIP。在清单指定的技能目录下加入 `storyboard-camera-direction/`。若原清单缺少 `skills` 字段，在 `.codex-plugin/plugin.json` 中添加 `"skills": "./skills/"`，并将目录放到 `skills/storyboard-camera-direction/`。保留原插件名称、应用连接及已有文件，把 `version` 递增到下一个发布版本。本次云端更新从 `1.0.0` 升到了 `1.0.1`。用原包的根目录结构重新压缩，通过同一插件的「上传新版本」提交，确认详情页列出原应用和「分镜导演」技能。
+
 ## 4. 可选本地 HTTP
 
 Windows 执行 `scripts/run_local.ps1`；macOS/Linux 执行 `bash scripts/run_local.sh`。
