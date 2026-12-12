@@ -35,7 +35,7 @@ _STATUSES = frozenset({
     "migrated", "already_migrated", "already_current", "rolled_back", "migration_recovered",
     "migration_plan_ready", "handoffs_recovered", "handoff_recovery_plan_ready",
     "preflight_evidence_reissued", "preflight_evidence_reissue_plan_ready",
-    "coverage_pending", "audit_obligations", "audit_evidence",
+    "coverage_pending", "audit_obligations", "audit_evidence", "reference_only",
 })
 
 

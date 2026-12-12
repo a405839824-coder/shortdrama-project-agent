@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "server"), str(ROOT / "tests")]
 
 from shortdrama_mcp import direction
+from shortdrama_mcp.tool_audit import result_metadata
 
 
 class DirectionTests(unittest.TestCase):
@@ -28,6 +29,7 @@ class DirectionTests(unittest.TestCase):
         ))
         self.assertFalse(response.is_error, response.content)
         self.assertEqual(response.structured_content["status"], "reference_only")
+        self.assertEqual(result_metadata(response, "get_agent_status")["business_status"], "reference_only")
         data = response.structured_content["data"]
         self.assertEqual(set(data), {"plugin_version", "direction"})
         self.assertFalse(data["direction"]["formal_delivery_ready"])
