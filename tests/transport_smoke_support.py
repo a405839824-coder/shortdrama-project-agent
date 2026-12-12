@@ -70,7 +70,26 @@ async def inspect_session(session) -> dict:
     mixed_card = await session.call_tool('get_agent_status', {'prompt_library_id':'animation', 'prompt_variant':'3d',
         'prompt_visual_style':{**spec,'render_mode':'stylized_realism','materials':'采用真人实拍质感'}})
     schema = next(tool.input_schema for tool in tools.tools if tool.name == 'get_agent_status')
+    preview = await session.call_tool("get_agent_status", {
+        "prompt_library_id": "animation", "prompt_variant": "3d",
+        "direction": {
+            "camera_topics": ["continuity"], "vfx_modules": ["action-transition-continuity"],
+            "shots": [
+                {"scene_id": "bridge", "shot_id": "01", "end": {"雾": "正消散"}},
+                {"scene_id": "bridge", "shot_id": "02", "start": {"雾": "刚出现"}},
+            ],
+        },
+    })
+    result = (preview.structured_content or {}).get("data", {}).get("direction", {})
     return {
+        "direction_verified": (
+            "direction" in schema.get("properties", {})
+            and not preview.is_error
+            and [g["id"] for g in result.get("camera", [])] == ["continuity"]
+            and [g["id"] for g in result.get("vfx", [])] == ["novel-adaptation", "action-transition-continuity"]
+            and [c["changed"] for c in result.get("cuts", [])] == [["雾"]]
+            and result.get("formal_delivery_ready") is False
+        ),
         "server": init.server_info.model_dump(by_alias=True),
         "tool_count": len(tools.tools),
         "tool_names": [tool.name for tool in tools.tools],
@@ -93,6 +112,7 @@ def inspection_passed(inspection: dict) -> bool:
         and not inspection["status_call_is_error"]
         and inspection["agent_status"] == "pass"
         and inspection["runtime_status"] == "pass"
+        and inspection["direction_verified"]
         and inspection['library_arguments_exposed']
         and inspection['mixed_library_request_rejected']
         and inspection['mixed_visual_card_rejected']

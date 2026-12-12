@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D 动漫特效导演"
+  short_description: "从小说机制设计动作、材质和声光，核对多人交锋及相邻镜头的衔接"
+  default_prompt: "用 $battle-vfx-director 按这段小说设计 3D 动漫特效，保留原文结果，写清前后两镜怎样接。"

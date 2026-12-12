@@ -1,0 +1,360 @@
+{
+  "library_id": "anime3d-vfx",
+  "name": "3D动漫风格特效库",
+  "revision": "2026-12-12.1",
+  "kind": "production_reference_library",
+  "applicability": {
+    "prompt_library_id": "animation",
+    "prompt_variant": "3d",
+    "requires_explicit_project_style": true
+  },
+  "authoring_rule": "从当前小说、设定和前镜结果推导本场效果。库中方法可选、可改、可组合，允许原创或不用具体库内效果。",
+  "defaults": {
+    "technique": null,
+    "emitter": null,
+    "energy_shape": null,
+    "character": null,
+    "shot_count": null,
+    "duration": null,
+    "winner": null
+  },
+  "read_first": [
+    "novel-adaptation"
+  ],
+  "reference_policy": {
+    "catalog_is_exhaustive": false,
+    "require_catalog_match": false,
+    "current_novel_first": true,
+    "allowed_reference_modes": [
+      "select",
+      "adapt",
+      "combine",
+      "create_from_current_novel",
+      "use_no_specific_library_effect"
+    ]
+  },
+  "task_routes": {
+    "开放小说适配": [
+      "novel-adaptation",
+      "effects-and-formations"
+    ],
+    "招式变化": [
+      "technique-variation-and-vfx",
+      "action-transition-continuity"
+    ],
+    "镜头与连续性": [
+      "shot-scale-camera-and-cuts",
+      "action-transition-continuity"
+    ],
+    "技能碰撞": [
+      "collision-impact-and-staging",
+      "collision-color-and-smoke",
+      "motion-mechanics-and-readability"
+    ],
+    "碰撞颜色与烟雾": [
+      "collision-color-and-smoke",
+      "light-sound-terms"
+    ],
+    "多人攻防与合击": [
+      "ensemble-staging-and-threats",
+      "shot-scale-camera-and-cuts",
+      "action-transition-continuity"
+    ],
+    "身体表情与材质连续": [
+      "motion-mechanics-and-readability",
+      "action-transition-continuity"
+    ],
+    "活体元素": [
+      "living-fire",
+      "motion-mechanics-and-readability"
+    ],
+    "光影与声音": [
+      "light-sound-terms"
+    ],
+    "提示词与输入状态": [
+      "library-application-and-state-handoff",
+      "action-transition-continuity"
+    ],
+    "状态恢复与新机制": [
+      "novel-adaptation",
+      "technique-variation-and-vfx",
+      "action-transition-continuity"
+    ],
+    "遗漏与实际结果复核": [
+      "review",
+      "library-application-and-state-handoff"
+    ]
+  },
+  "modules": [
+    {
+      "module_id": "novel-adaptation",
+      "path": "modules/novel-adaptation.md",
+      "content_role": "core",
+      "use_when": "从小说与上一镜确定能力、知情顺序、作用结果及可设计空间",
+      "keywords": [
+        "小说",
+        "原文",
+        "设定",
+        "开放适配",
+        "因果",
+        "悬念",
+        "新创"
+      ],
+      "sha256": "44d0ac3c06832e6cf285cc2d7d9f6177e64037250bf016905cc24d43ad8e4199",
+      "characters": 553,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "effects-and-formations",
+      "path": "modules/effects-and-formations.md",
+      "content_role": "method",
+      "use_when": "按载体、空间和停止条件设计材料运动或范围变化",
+      "keywords": [
+        "元素",
+        "火焰",
+        "水流",
+        "结晶",
+        "石化",
+        "侵蚀",
+        "雷电",
+        "风压",
+        "岩层",
+        "藤蔓",
+        "屏障",
+        "阵法",
+        "领域",
+        "法相",
+        "巨物",
+        "暗能",
+        "觉醒",
+        "变身",
+        "瞬移",
+        "残影",
+        "崩解"
+      ],
+      "sha256": "854c7eebc2f94b086fd8bcabe7fc3aea48eceb9a2dcdc5c5dbb3caddbc050599",
+      "characters": 1184,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "technique-variation-and-vfx",
+      "path": "modules/technique-variation-and-vfx.md",
+      "content_role": "method",
+      "use_when": "由前一次结果推导同一能力的新形态与后续去向",
+      "keywords": [
+        "招式",
+        "变招",
+        "余势",
+        "路径",
+        "分流",
+        "生长",
+        "幻象",
+        "新机制"
+      ],
+      "sha256": "d8260cffdeaff63129e9aac4813b0aa70088e72d3f03f55e91ad988292f46c55",
+      "characters": 635,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "motion-mechanics-and-readability",
+      "path": "modules/motion-mechanics-and-readability.md",
+      "content_role": "method",
+      "use_when": "解释重量、支撑、受力、表演和体量是否看得清",
+      "keywords": [
+        "动作",
+        "重心",
+        "支撑",
+        "表情",
+        "形变",
+        "受力",
+        "体量",
+        "可读性"
+      ],
+      "sha256": "7e02687d98227e8ce79b75e861fbdf187a7e0903451cd43015ae3463956827ca",
+      "characters": 396,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "living-fire",
+      "path": "modules/living-fire.md",
+      "content_role": "method",
+      "use_when": "处理有意志的火焰生物、活体材料及局部转化",
+      "keywords": [
+        "活焰",
+        "活体",
+        "火焰生物",
+        "召唤物",
+        "材质",
+        "冻结",
+        "再生"
+      ],
+      "sha256": "9dee5e4355fa58b2c0322245c5c5f3c0f45b3ece84226a5d132578fd481d33a3",
+      "characters": 355,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "collision-impact-and-staging",
+      "path": "modules/collision-impact-and-staging.md",
+      "content_role": "method",
+      "use_when": "区分接触、擦过、落空和不同碰撞结果，选择能看清结果的位置",
+      "keywords": [
+        "碰撞",
+        "对撞",
+        "对波",
+        "接触",
+        "打击感",
+        "挡住",
+        "偏转",
+        "穿过",
+        "压退",
+        "相持",
+        "互耗",
+        "吸收",
+        "落空"
+      ],
+      "sha256": "87281d033eb33e835fbec50837e0ff189f4325eb560824234b9103297cf51226",
+      "characters": 600,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "collision-color-and-smoke",
+      "path": "modules/collision-color-and-smoke.md",
+      "content_role": "method",
+      "use_when": "追踪不同来源的颜色、交界形变、实体烟和余光",
+      "keywords": [
+        "碰撞",
+        "颜色",
+        "烟雾",
+        "烟团",
+        "烟尘",
+        "扬尘",
+        "退光",
+        "遮挡"
+      ],
+      "sha256": "92a8f211f538ac84e42f601c71afedd84b0792cf8e8c643851f30474675990ba",
+      "characters": 572,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "ensemble-staging-and-threats",
+      "path": "modules/ensemble-staging-and-threats.md",
+      "content_role": "method",
+      "use_when": "厘清多人站位、画外动作、高低关系和叙事视点",
+      "keywords": [
+        "多人",
+        "群像",
+        "合击",
+        "调度",
+        "画外",
+        "威胁",
+        "救援",
+        "幻象",
+        "空地",
+        "轴线"
+      ],
+      "sha256": "d0279a4ac1fea0175b3b6aaa977f636cbd7b6675116805426b46307e033f68f1",
+      "characters": 459,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "action-transition-continuity",
+      "path": "modules/action-transition-continuity.md",
+      "content_role": "method",
+      "use_when": "从切出状态续接后镜，追踪动作及旧效果的剩余影响",
+      "keywords": [
+        "衔接",
+        "连续性",
+        "变招",
+        "余效",
+        "恢复",
+        "解冻",
+        "再生",
+        "交接",
+        "接续"
+      ],
+      "sha256": "4327d856cc6a4dc80b550c4b19d1122f890459cd6d650d4d71d0f36e96ed9b5d",
+      "characters": 538,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "shot-scale-camera-and-cuts",
+      "path": "modules/shot-scale-camera-and-cuts.md",
+      "content_role": "method",
+      "use_when": "按信息变化选景别、观察位置和剪口，区分移动与换位",
+      "keywords": [
+        "摄影",
+        "分镜",
+        "镜头",
+        "景别",
+        "机位",
+        "运镜",
+        "切点",
+        "剪口",
+        "转场",
+        "视线"
+      ],
+      "sha256": "70d9d934cb467f91fe726f49623398a0839c8d21ba27b57d99ba7135be77dba1",
+      "characters": 695,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "light-sound-terms",
+      "path": "modules/light-sound-terms.md",
+      "content_role": "method",
+      "use_when": "核对光源位置、环境反应、事件声和跨镜余响",
+      "keywords": [
+        "光影",
+        "光源",
+        "环境",
+        "受光",
+        "色温",
+        "声音",
+        "音效",
+        "余响",
+        "口型"
+      ],
+      "sha256": "e14a2b604febf753209558f46ed4e7205415b5ea54842790d4d813238a33c5e3",
+      "characters": 465,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "library-application-and-state-handoff",
+      "path": "modules/library-application-and-state-handoff.md",
+      "content_role": "handoff",
+      "use_when": "让导演稿、特效稿和既有交付模板共用同一场次状态",
+      "keywords": [
+        "场次",
+        "交接",
+        "状态",
+        "17字段",
+        "27字段",
+        "关键帧",
+        "首帧",
+        "提示词",
+        "整组"
+      ],
+      "sha256": "358533ae4f3f30e2f56a61fcea77b844e29d67dd14972b459981ba9c347cee92",
+      "characters": 1012,
+      "case_defaults_allowed": false
+    },
+    {
+      "module_id": "review",
+      "path": "modules/review.md",
+      "content_role": "review",
+      "use_when": "诊断画面、动作、声画和邻接剪口，确定最小修正与验证范围",
+      "keywords": [
+        "诊断",
+        "复核",
+        "媒体",
+        "审看",
+        "修正",
+        "复测",
+        "成片",
+        "音轨"
+      ],
+      "sha256": "1211fc6ddde04e62f7a1f435fe515feffb3c150381f227893489133d2eee4809",
+      "characters": 685,
+      "case_defaults_allowed": false
+    }
+  ]
+}
