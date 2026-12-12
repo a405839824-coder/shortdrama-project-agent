@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from .continuity import state_equal
 
@@ -21,6 +21,10 @@ CAMERA = {
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=96)]
 Observation = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=512)]
 ModuleId = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9-]{0,79}$")]
+UNKNOWN_VALUES = {
+    "unknown", "not_verified", "unverified", "未知", "待核", "待确认", "待核验",
+    "待验证", "待核实", "待核对", "未核实", "未核验", "未验证", "不详", "?", "？",
+}
 
 
 class ShotBoundary(BaseModel):
@@ -32,6 +36,17 @@ class ShotBoundary(BaseModel):
     start: dict[ShortText, Observation] = Field(default_factory=dict, max_length=32)
     end: dict[ShortText, Observation] = Field(default_factory=dict, max_length=32)
     transition_explanation: Observation | None = None
+
+    @field_validator("start", "end", mode="before")
+    @classmethod
+    def unique_state_keys(cls, value):
+        if isinstance(value, dict) and len({str(key).strip() for key in value}) != len(value):
+            raise ValueError("direction: duplicate state key after trimming")
+        return value
+
+
+def _missing(value: str | None) -> bool:
+    return value is None or value.casefold() in UNKNOWN_VALUES
 
 
 class DirectionRequest(BaseModel):
@@ -59,15 +74,13 @@ def _cut_observations(shots: list[ShotBoundary]) -> list[dict]:
             pair.update(from_episode=left.episode_id, to_episode=right.episode_id)
         if left.episode_id != right.episode_id or left.scene_id != right.scene_id:
             pair["boundary"] = "episode_cut" if left.episode_id != right.episode_id else "scene_cut"
-            pair["status"] = "review_transition" if right.transition_explanation else "missing_transition"
+            pair["status"] = "missing_transition" if _missing(right.transition_explanation) else "review_transition"
         else:
             missing = []
             differences = []
             for key in sorted(left.end.keys() | right.start.keys()):
                 outgoing, incoming = left.end.get(key), right.start.get(key)
-                if any(value is None or value.casefold() in
-                       {"unknown", "not_verified", "未知", "待核", "待确认", "未核实", "?"}
-                       for value in (outgoing, incoming)):
+                if _missing(outgoing) or _missing(incoming):
                     missing.append(key)
                 elif not state_equal(outgoing, incoming):
                     differences.append(key)

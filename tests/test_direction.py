@@ -105,3 +105,15 @@ class DirectionTests(unittest.TestCase):
         self.assertEqual(self.query({"shots": episodes})["cuts"][0]["boundary"], "episode_cut")
         with self.assertRaises(ToolError):
             self.query({"shots": [shots[1], episodes[1]]})
+
+    def test_normalized_keys_and_unknown_values_cannot_hide_missing_evidence(self):
+        left = {"scene_id": "a", "shot_id": "1", "end": {"持物": "甲", "持物 ": "乙"}}
+        right = {"scene_id": "a", "shot_id": "2", "start": {"持物": "乙"}}
+        with self.assertRaises(ToolError):
+            self.query({"shots": [left, right]})
+        left["end"] = right["start"] = {"持物": "未核验", "雾": "未验证"}
+        cut = self.query({"shots": [left, right]})["cuts"][0]
+        self.assertEqual(cut["status"], "insufficient_evidence")
+        self.assertEqual(cut["missing"], ["持物", "雾"])
+        right.update(scene_id="b", transition_explanation="待核对")
+        self.assertEqual(self.query({"shots": [left, right]})["cuts"][0]["status"], "missing_transition")
