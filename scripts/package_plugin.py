@@ -430,6 +430,9 @@ def _profile_allows(relative: Path, profile: PackageProfile) -> bool:
 
 
 def _connected_local_executable(relative: Path) -> bool:
+    # This runbook includes local compilation and export instructions.
+    if relative.as_posix() == "skills/shortdrama-storyboard/references/project_workflow.md":
+        return True
     # Connected employees use the authenticated remote service. Shipping local
     # compilers/renderers gives fresh installs an avoidable fallback path.
     return relative.parts[0] == "skills" and (

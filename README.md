@@ -1,7 +1,7 @@
 # Shortdrama Project Agent / 分镜项目 Agent
 
 Python MCP server and agent skill for source-based Chinese short-drama and
-storyboard workflows. Runtime **0.5.70** · **MIT**.
+storyboard workflows. Runtime **0.5.71** · **MIT**.
 
 本项目把原文导入、分集方案、分镜生产、版本留档、问题追踪、独立审查和 Excel
 交付连接到同一项目。模型负责阅读与创作，服务端负责有界规则校验、状态、权限、
@@ -10,6 +10,8 @@ storyboard workflows. Runtime **0.5.70** · **MIT**.
 ## 功能
 
 - 设计人物出场、机位、运镜和分镜衔接。按本场观众跟着谁、何时知情来选择镜头，也可直接保留同框表演。
+- 按原作机制设计 3D 动漫特效。13 个模块可按 12 类任务检索，追踪多人调度、形变、遮挡、声光和余效。
+- 对比相邻镜头的落幅与起幅，定位持物、动作、特效等状态差异和缺失依据。
 - 绑定原文和对白来源，保存方案、首稿、失败和修订记录。
 - 输出正式分镜母版、GPT 静态起始帧和逐镜阅读页，保留内部 canonical 数据。
 - 跟踪逐镜及相邻镜问题，区分机器检查、独立语义审查与用户签核。
@@ -59,7 +61,17 @@ bash scripts/setup_local.sh
 自检或连通性检查不会自动生成整部作品，也不会替用户签核。
 完整工作流说明在 [SKILL.md](skills/shortdrama-storyboard/SKILL.md)。
 
-只需拆戏、选机位或检查剪口时，可单独使用 `storyboard-camera-direction`。可以这样提要求：“门外的人已经到场。给我两版分镜，一版让观众先认出他，一版让观众跟屋里的人同时认出他。”本版收录了 ChatGPT 插件 **1.0.1** 使用的同一套导演技能，源码插件和 MCP 服务的版本号均为 **0.5.70**。[导演技能入口](skills/storyboard-camera-direction/SKILL.md) · [版本下载](https://github.com/a405839824-coder/shortdrama-project-agent/releases/tag/v0.5.70)
+## 在 GPT-6.3 Astra 中使用
+
+在支持的客户端选择 GPT-6.3 Astra。宿主模型根据剧本和实际首帧做创作判断，插件按需返回参考和剪口差异，Seedance 2.5 仍是视频提示词的交付目标。
+
+| 想解决的问题 | 可直接使用的请求 |
+| --- | --- |
+| [分镜导演](skills/storyboard-camera-direction/SKILL.md) | `$storyboard-camera-direction` 门外的人到了。设两种机位，一版让观众先认出他，一版跟屋里的人同时认出他。 |
+| [特效导演与 3D 动漫库](skills/battle-vfx-director/SKILL.md) | `$battle-vfx-director` 3D 动漫。桥下的雾被潮水吸走，守桥人这才看清来客。沿用这个机制，设计雾的形变、受光和声音。 |
+| [完整项目](skills/shortdrama-storyboard/SKILL.md) | `$shortdrama-storyboard` 依据现有项目原文和首帧，把雾退、认出和接话接起来。只修受影响的镜头，核对前后剪口。 |
+
+可通过 `get_agent_status` 的 `direction` 参数单独查询指南、特效模块和相邻镜头。创意稿可以设计连续运镜，当前正式结构化重放支持固定机位和镜间换位。[接口示例](skills/shortdrama-storyboard/references/direction_workflow.md) · [下载插件源码和独立技能](https://github.com/a405839824-coder/shortdrama-project-agent/releases/tag/v0.5.71)
 
 ## 数据与部署
 

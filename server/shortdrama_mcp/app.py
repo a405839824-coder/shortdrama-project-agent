@@ -23,6 +23,7 @@ from .retention import RetentionWorker
 from .file_io import DEFAULT_BULK_RESPONSE_CHARS, preview_extracted_bulk
 from .formal_delivery import delivery_contract, project_delivery_contract, inspect_formal_delivery
 from .diagnostic_view import diagnostic_page
+from .direction import DirectionRequest, direction_preview
 from .models import (
     ArtifactReadRange,
     ChangeOperationInput,
@@ -213,6 +214,8 @@ def create_mcp(settings: Settings) -> tuple[MCPServer, StoryboardService]:
             "在新聊天、继续旧项目或执行任务前调用；检查R10运行时、项目状态和跨窗口问题台账。"
             "同时提供prompt_library_id和prompt_variant可单独读取所选提示词库；不修改项目选库。"
             "可另传prompt_visual_style准备显式项目视觉卡及指纹；不冻结或改写项目。"
+            "direction 单独查询创作参考与相邻剪口。空对象列目录，camera_topics 选出场、机位或衔接，"
+            "vfx_task 或 vfx_modules 需同时指定 animation 和 3d，shots 按镜序比较落幅与起幅。"
             "full_self_test=true会执行完整自检并签发、持久化运行时测试证书，因此本工具不是只读工具。"
         ),
         annotations=_annotations(read_only=False),
@@ -227,6 +230,7 @@ def create_mcp(settings: Settings) -> tuple[MCPServer, StoryboardService]:
         prompt_library_id: Literal["animation", "photorealistic"] | None = None,
         prompt_variant: Literal["3d", "2d", "live_action_look"] | None = None,
         prompt_visual_style: dict[str, str] | None = None,
+        direction: DirectionRequest | None = None,
     ) -> ToolResponse:
         reads = ProjectReads(server.access, service, external_storage)
         owner = reads.resolve(project_id, owner_id)
@@ -234,6 +238,10 @@ def create_mcp(settings: Settings) -> tuple[MCPServer, StoryboardService]:
         principal = reads.actor
         if full_self_test and namespace != principal.namespace:
             raise PermissionError("shared_project_read_only")
+        if direction is not None and (
+            project_id is not None or owner_id is not None or full_self_test or prompt_visual_style is not None
+        ):
+            raise ValueError("direction is a separate reference query without project, owner, self-test or visual card")
         selected_library = None
         if prompt_library_id is not None or prompt_variant is not None or prompt_visual_style is not None:
             from prompt_libraries import make_selection, resolve_selection, make_visual_style
@@ -241,10 +249,22 @@ def create_mcp(settings: Settings) -> tuple[MCPServer, StoryboardService]:
             if prompt_visual_style is not None:
                 selected_library["visual_style"] = make_visual_style(selected_library["selection"], **prompt_visual_style)
 
+        if direction is not None:
+            selection = selected_library["selection"] if selected_library else None
+            return ToolResponse(
+                status="reference_only",
+                summary="分镜创作参考与剪口观察，正式生产另走项目预检和独审。",
+                data={"plugin_version": __version__, "direction": direction_preview(direction, selection)},
+            )
+
         def finish(response: ToolResponse) -> ToolResponse:
             if selected_library is not None:
                 response.data["selected_prompt_library"] = selected_library
             response.data["project_read_contract"] = READ_CONTRACT
+            response.data["direction_reference"] = {
+                "parameter": "direction", "catalog": {}, "scope": "creative_reference",
+                "requires_separate_call": True,
+            }
             response.data["project_write_scope"] = "authenticated_namespace"
             if principal.role == "admin" and principal.issuer != "local":
                 response.data["window_access_scope"] = "enabled_admin_projects_read_only"

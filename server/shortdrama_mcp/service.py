@@ -1593,6 +1593,12 @@ class StoryboardService(NarrativeGuardMixin, WorkbookMigrationMixin):
             for path in ruleset_paths
             if path.is_file()
         ]
+        for skill in ("storyboard-camera-direction", "battle-vfx-director"):
+            for path in sorted((SKILL_ROOT.parent / skill).rglob("*")):
+                if path.is_file() and path.suffix in {".md", ".json"}:
+                    ruleset_fingerprints.append(
+                        [path.relative_to(SKILL_ROOT.parent).as_posix(), sha256_bytes(path.read_bytes())]
+                    )
         validator_path = SCRIPTS_DIR / "validate_storyboard.py"
         self._ruleset_digest = sha256_bytes(_stable_json_bytes(ruleset_fingerprints))[:16]
         self._validator_digest = (

@@ -1,5 +1,20 @@
 # Full open-source edition
 
+## 0.5.71 · GPT-6.3 Astra, camera direction and 3D VFX · 2026-12-12
+
+The host selects the creative model. The plugin supplies three skill entry
+points and an optional, compact `get_agent_status(direction=...)` query.
+The [workflow](../skills/shortdrama-storyboard/references/direction_workflow.md)
+shows how to request selected camera guides, explicitly scoped 3D effects
+and observations on adjacent shot states. Production still uses the server's
+source, style, template, preflight and independent review contracts.
+
+Use the current runtime checks before continuing a project. The rules and
+skill fingerprints have changed. Preserve historical plans and receipts and
+revalidate affected work against the current service before new writes.
+The public source bundle and both standalone skill ZIPs are available from
+the [release](https://github.com/a405839824-coder/shortdrama-project-agent/releases/tag/v0.5.71).
+
 ## 0.5.70 with storyboard camera direction · 2026-12-03
 
 The public source plugin and MCP runtime use version **0.5.70**, from

@@ -1,19 +1,20 @@
 ---
 name: shortdrama-storyboard
-description: Design character entrances and camera direction (人物出场、亮相、揭面、机位选择、运镜与分镜衔接), and produce, revise, audit and deliver short-drama storyboards through the authenticated remote plugin using its server-owned template on ChatGPT and Codex.
+description: 通过已连接的短剧插件进行原文改编、分镜生产、修订、审计与正式交付。协调分镜导演和可选 3D 动漫特效库，核对人物出场、机位运镜、特效状态与剪口。正式项目使用远端模板和权限。
 ---
 
 # Connected short-drama production
 
-## 分镜导演
+## 按交付目标选择工作
 
-先找出这一拍改变了什么、观众跟着谁看、在首帧已经知道什么，再定景别、机位、运镜与停留时长。可留在现有镜头完成表演。用户明确要求复现某个镜头时，对齐其点名的特征。
+先看原文、用户指定的画风和现有首帧，找出这场戏必须发生的变化。把角色已知、观众已知和下一镜才揭示的信息分开。用户只要一段设计或修改意见时，直接给成稿或具体镜号，按需使用以下入口。
 
-- 设计或审看一个镜头时，参照[机位选择与运镜](references/camera_position_and_movement.md)，落实主体怎么动、摄影机在哪里、画框如何变化，以及停在哪里。
-- 处理人物亮相、迟揭身份或以遮挡离场时，参照[人物出场与运镜](references/character_entrance_camera.md)，决定先让观众看清动作、身份还是旁人的反应。
-- 设计连续镜头或复核剪口时，参照[分镜衔接](references/shot_to_shot_continuity.md)，把上一镜的落幅与下一镜的实际首帧连起来读。
+- 人物出场、对白反应、机位运镜、首尾承接或视频提示词，按[分镜导演](../storyboard-camera-direction/SKILL.md)选择观察点、动作与剪点。没有新信息时允许保留同框表演。
+- 明确使用 3D 动画且需要特效时，按[特效导演](../battle-vfx-director/SKILL.md)从小说提取作用对象、机制和结果。查本场涉及的模块，允许改造或新创。特效改变可见性、受光或动作时，把变化交给分镜导演校准一次。其他画风沿用已选风格。
+- 混合场次及局部修订参照[场次交接与剪口复核](references/direction_workflow.md)，沿用同一组镜号和已确认的原句。复核修改引发的后续影响，输出用户要的版本。工具返回的差异需结合原文和画面判断。
+- 项目生产、写入、审计、修复和正式交付按下方项目流程执行。涉及真实项目时先检查权限、状态和现行合同，按原有字段提交。
 
-若已有 `storyboard-camera-direction` 的设计稿，接着其中的镜号、首尾状态和剪点工作。进入项目生产时，核对当前原文、资产、风格、组图和时长，并按本项目的重放与审核合同落实。单独的设计或审看请求可直接使用上述随插件提供的指南。
+## 连接项目
 
 This installed package is a remote client, not a local production runtime.
 Use the required app connection in `.app.json`. Never install or invoke a local
