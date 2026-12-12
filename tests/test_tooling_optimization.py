@@ -29,6 +29,7 @@ class ToolingOptimizationTests(unittest.TestCase):
             "tool_names": sorted(EXPECTED_TOOL_NAMES),
             "status_call_is_error": False,
             "agent_status": "pass", "runtime_status": "pass",
+            "direction_verified": True,
             "library_arguments_exposed": True,
             "mixed_library_request_rejected": True,
             "mixed_visual_card_rejected": True,
@@ -38,7 +39,9 @@ class ToolingOptimizationTests(unittest.TestCase):
             ],
         }
         self.assertTrue(inspection_passed(inspection))
+        self.assertFalse(inspection_passed({k: v for k, v in inspection.items() if k != "direction_verified"}))
         for change in (
+            {"direction_verified": False}, {"direction_verified": "false"},
             {"agent_status": "fail"}, {"runtime_status": "fail"},
             {"status_call_is_error": True}, {"server": {"version": "stale"}},
             {"tool_names": [inspection["tool_names"][0]] * len(EXPECTED_TOOL_NAMES)},

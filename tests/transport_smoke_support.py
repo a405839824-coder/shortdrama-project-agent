@@ -112,7 +112,7 @@ def inspection_passed(inspection: dict) -> bool:
         and not inspection["status_call_is_error"]
         and inspection["agent_status"] == "pass"
         and inspection["runtime_status"] == "pass"
-        and inspection["direction_verified"]
+        and inspection.get("direction_verified") is True
         and inspection['library_arguments_exposed']
         and inspection['mixed_library_request_rejected']
         and inspection['mixed_visual_card_rejected']
